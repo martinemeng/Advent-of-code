@@ -40,18 +40,30 @@ reachable.add(0) # start with 0
 current = set()
 current.add(0)
 
-for step in range(3):
+# part 1: range of 3
+# for step in range(3):
+
+while len(current) > 0:
     next_values = set()
 
     for value in current:
         for button in buttons:
             new_value = press(value,button)
-            next_values.add(new_value)
 
-    for value in next_values:
-        reachable.add(value)
+            if new_value > 9999:
+                new_value = value # if new value is greater than 9999, keep the old value
 
-    current = next_values
+            if new_value not in reachable: #only keep unknown numbers
+                reachable.add(new_value)    
+                next_values.add(new_value)
+
+        current = next_values
+            
+    # part of part 1 
+    # for value in next_values:
+    #     reachable.add(value)
+
+    # current = next_values
 
 total = 0
 
